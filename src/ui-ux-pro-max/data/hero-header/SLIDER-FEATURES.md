@@ -171,3 +171,27 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
 - Pagination bullets are small tap targets on mobile — rebuilds enforce ≥44px hit area.
 
 *Generated for the ui-ux-pro-max `reference` domain. Each rebuild is a standalone, working reference in `rebuilds/`.*
+
+## 7. Cevikbas addition (light industrial hero — #23)
+
+**Pattern bucket: "Light soft-gradient machine hero"** — the inverse of the dark cinematic B2B bucket.
+
+- Hero bg is LIGHT (`#F8F9FB`) with huge blurred radial blobs (`#CAD6EA` → white) instead of a photo scrim.
+- The machine photo is a normal `<img>` melted into the bg with a CSS mask — no PNG cut-out needed:
+```css
+.hero-photo{
+  -webkit-mask-image: radial-gradient(75% 75% at 55% 45%, #000 52%, transparent 98%);
+          mask-image: radial-gradient(75% 75% at 55% 45%, #000 52%, transparent 98%);
+}
+```
+- Hero Swiper uses `effect:'fade'` + `crossFade:true`, autoplay 6500ms, speed 700 — content swaps in place, no slide motion (fits the calm light look).
+- Two-zone header: white nav area + gray `#F8F9FB` utility block (hamburger + lang pill) separated by a border. Reads as "designed", costs one flex row.
+- Nav hover signature — 4px red underline growing left→right with a heavy glow:
+```css
+a::after{ bottom:-30px; height:4px; background:#E53935;
+  box-shadow:0 0 64.6px rgba(220,38,38,.78), 0 0 64.6px rgba(220,38,38,.78);
+  width:0; transition:width .3s ease; }
+a:hover::after{ width:100%; }
+```
+- Glass info cards (`rgba(255,255,255,.55)` + `backdrop-filter:blur(12px)`) anchored to hero bottom-right; slider arrows + `floatY` cue bottom-left.
+- The NEXT section overlaps the hero with `margin-top:-130px` + `z-index` above it — the dark rounded-3xl panel "floats" over the hero's tail. Signature move of the whole site.
