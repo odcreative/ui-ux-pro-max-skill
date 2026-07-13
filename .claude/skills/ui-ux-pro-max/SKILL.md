@@ -431,6 +431,7 @@ python3 skills/ui-ux-pro-max/scripts/search.py "<keyword>" --domain <domain> [-n
 | UX best practices | `ux` | `--domain ux "animation accessibility"` |
 | Alternative fonts | `typography` | `--domain typography "elegant luxury"` |
 | Individual Google Fonts | `google-fonts` | `--domain google-fonts "sans serif popular variable"` |
+| Non-Google / local / foundry fonts | `local-fonts` | `--domain local-fonts "free geometric self-host"` |
 | Landing structure | `landing` | `--domain landing "hero social-proof"` |
 | React Native perf | `react` | `--domain react "rerender memo list"` |
 | App interface a11y | `web` | `--domain web "accessibilityLabel touch safe-areas"` |
@@ -460,6 +461,7 @@ python3 skills/ui-ux-pro-max/scripts/search.py "<keyword>" --stack react-native
 | `chart` | Chart types, library recommendations | trend, comparison, timeline, funnel, pie |
 | `ux` | Best practices, anti-patterns | animation, accessibility, z-index, loading |
 | `google-fonts` | Individual Google Fonts lookup | sans serif, monospace, japanese, variable font, popular |
+| `local-fonts` | Non-Google fonts: macOS system, foundry (Adobe/H&Co/Klim), free (Fontshare) | helvetica neue, futura, gotham, satoshi, canela, sf mono, self-host, free commercial |
 | `react` | React/Next.js performance | waterfall, bundle, suspense, memo, rerender, cache |
 | `web` | App interface guidelines (iOS/Android/React Native) | accessibilityLabel, touch targets, safe areas, Dynamic Type |
 | `prompt` | AI prompts, CSS keywords | (style name) |
@@ -498,6 +500,26 @@ python3 search.py "newsletter footer columns back to top" --domain footer
 ```
 
 Each row gives `Footer Type`, `Structure`, `Key Elements`, palette, typography, a "What To Steal" note, a `Screenshot` path (`footer/<slug>-desktop.jpg` + `-mobile.jpg`), and a `Rebuild` path. **Read the screenshot** before building; `data/footer/FOOTER-FEATURES.md` has patterns + copy-paste layout recipes (4-region footer, floating newsletter pill, back-to-top, minimal legal bar).
+
+### Non-Google Font Library (`local-fonts` domain)
+
+100+ curated **non-Google** typefaces: macOS system fonts (Helvetica Neue, Futura, Avenir, Optima, Gill Sans, Didot, Baskerville, SF Mono…), commercial foundry classics (Gotham, Söhne, Graphik, Canela, Reckless, Minion Pro, Garamond Premier Pro…), and **free-for-commercial** Fontshare families (Satoshi, Switzer, General Sans, Cabinet Grotesk, Clash Display…). Use it when a project wants character beyond the Google Fonts catalog:
+
+```bash
+python3 skills/ui-ux-pro-max/scripts/search.py "luxury high-contrast serif editorial" --domain local-fonts
+```
+
+Each row carries: `Source Type` (macOS System / Foundry commercial / Fontshare free / web-safe), `License`, `Installed Locally` (Yes = already on this machine, in `~/Desktop/fav-fonts/`), `Google Alternative` (free lookalike fallback), and a paste-ready **`Usage Marker`**.
+
+**RULE — always declare a non-Google font in the project** so licensing/self-hosting are handled deliberately and the team can tell it is not a Google font:
+
+1. Drop the row's `Usage Marker` as a comment where the font is defined:
+   ```css
+   /* NON-GOOGLE — H&Co commercial; Montserrat is the free lookalike */
+   :root { --font-display: "Gotham", "Montserrat", sans-serif; }
+   ```
+2. In every handoff, add a short **"Fonts"** note listing each non-Google face, its `Source Type`, `License`, and origin (system stack / self-host / Adobe Fonts). Never silently `@import` a Google URL for these — they are not on Google.
+3. License rules: **macOS System** / **web-safe** → font stack, no self-host. **Fontshare free** → self-host freely. **Foundry commercial / Trial** → flag license required for production; offer the `Google Alternative` as the safe default when no license exists.
 
 ### Available Stacks
 

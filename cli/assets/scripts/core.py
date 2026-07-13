@@ -70,6 +70,11 @@ CSV_CONFIG = {
         "search_cols": ["Family", "Category", "Stroke", "Classifications", "Keywords", "Subsets", "Designers"],
         "output_cols": ["Family", "Category", "Stroke", "Classifications", "Styles", "Variable Axes", "Subsets", "Designers", "Popularity Rank", "Google Fonts URL"]
     },
+    "local-fonts": {
+        "file": "local-fonts.csv",
+        "search_cols": ["Family", "Category", "Keywords", "Best For", "Foundry", "Source Type"],
+        "output_cols": ["Family", "Category", "Foundry", "Source Type", "License", "Installed Locally", "Keywords", "Best For", "Google Alternative", "Non-Google", "Usage Marker", "Notes"]
+    },
     "reference": {
         "file": "reference.csv",
         "search_cols": ["Site Name", "Sector", "Style Tags", "Layout Pattern", "Key UX Patterns", "What To Steal", "Animation/Interaction"],

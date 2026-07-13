@@ -124,6 +124,7 @@ python3 skills/ui-ux-pro-max/scripts/search.py "<keyword>" --domain <domain> [-n
 | More style options | `style` | `--domain style "glassmorphism dark"` |
 | Color palettes | `color` | `--domain color "entertainment vibrant"` |
 | Font pairings | `typography` | `--domain typography "playful modern"` |
+| Non-Google / local / foundry fonts | `local-fonts` | `--domain local-fonts "free geometric self-host"` |
 | Chart recommendations | `chart` | `--domain chart "real-time dashboard"` |
 | UX best practices | `ux` | `--domain ux "animation accessibility"` |
 | Landing structure | `landing` | `--domain landing "hero social-proof"` |
@@ -150,6 +151,7 @@ python3 skills/ui-ux-pro-max/scripts/search.py "<keyword>" --stack react-native
 | `product` | Product type recommendations | SaaS, e-commerce, portfolio, healthcare, beauty, service |
 | `style` | UI styles, colors, effects | glassmorphism, minimalism, dark mode, brutalism |
 | `typography` | Font pairings, Google Fonts | elegant, playful, professional, modern |
+| `local-fonts` | Non-Google fonts: macOS system, foundry (Adobe/H&Co/Klim), free (Fontshare) | helvetica neue, futura, gotham, satoshi, canela, sf mono, self-host, free commercial |
 | `color` | Color palettes by product type | saas, ecommerce, healthcare, beauty, fintech, service |
 | `landing` | Page structure, CTA strategies | hero, hero-centric, testimonial, pricing, social-proof |
 | `chart` | Chart types, library recommendations | trend, comparison, timeline, funnel, pie |
@@ -190,6 +192,26 @@ python3 search.py "newsletter footer columns back to top" --domain footer
 ```
 
 Each row gives `Footer Type`, `Structure`, `Key Elements`, palette, typography, a "What To Steal" note, a `Screenshot` path (`footer/<slug>-desktop.jpg` + `-mobile.jpg`), and a `Rebuild` path. **Read the screenshot** before building; `data/footer/FOOTER-FEATURES.md` has the patterns + copy-paste layout recipes (4-region footer, floating newsletter pill, back-to-top, minimal legal bar).
+
+### Non-Google Font Library (`local-fonts` domain)
+
+100+ curated **non-Google** typefaces: macOS system fonts (Helvetica Neue, Futura, Avenir, Optima, Gill Sans, Didot, Baskerville, SF Mono…), commercial foundry classics (Gotham, Söhne, Graphik, Canela, Reckless, Minion Pro, Garamond Premier Pro…), and **free-for-commercial** Fontshare families (Satoshi, Switzer, General Sans, Cabinet Grotesk, Clash Display…). Search it when a project wants character beyond the Google Fonts catalog:
+
+```bash
+python3 search.py "luxury high-contrast serif editorial" --domain local-fonts
+```
+
+Each row carries: `Source Type` (macOS System / Foundry commercial / Fontshare free / web-safe), `License`, `Installed Locally` (Yes = already on this machine, in `~/Desktop/fav-fonts/`), `Google Alternative` (the free lookalike to fall back on), and a ready-to-paste **`Usage Marker`**.
+
+**RULE — always declare a non-Google font in the project.** When you use any font from this domain, make it obvious to the reader/team that it is NOT a Google font, so licensing and self-hosting are handled deliberately:
+
+1. Drop the row's `Usage Marker` as a comment right where the font is defined, e.g.
+   ```css
+   /* NON-GOOGLE — H&Co commercial; Montserrat is the free lookalike */
+   :root { --font-display: "Gotham", "Montserrat", sans-serif; }
+   ```
+2. In HTML/Next.js/Tailwind handoffs, add a short **"Fonts"** note listing each non-Google face, its `Source Type`, `License`, and where the files come from (system stack / self-host / Adobe Fonts). Never silently `@import` a Google URL for these — they are not on Google.
+3. Respect the license: **macOS System** and **web-safe** → reference via font stack, no self-host needed. **Fontshare free** → self-host the files freely. **Foundry commercial / Trial** → flag that a license is required before production, and offer the `Google Alternative` as the safe default if no license exists.
 
 ### Available Stacks
 

@@ -124,6 +124,7 @@ python3 skills/ui-ux-pro-max/scripts/search.py "<keyword>" --domain <domain> [-n
 | More style options | `style` | `--domain style "glassmorphism dark"` |
 | Color palettes | `color` | `--domain color "entertainment vibrant"` |
 | Font pairings | `typography` | `--domain typography "playful modern"` |
+| Non-Google / local / foundry fonts | `local-fonts` | `--domain local-fonts "free geometric self-host"` |
 | Chart recommendations | `chart` | `--domain chart "real-time dashboard"` |
 | UX best practices | `ux` | `--domain ux "animation accessibility"` |
 | Landing structure | `landing` | `--domain landing "hero social-proof"` |
@@ -150,6 +151,7 @@ python3 skills/ui-ux-pro-max/scripts/search.py "<keyword>" --stack react-native
 | `product` | Product type recommendations | SaaS, e-commerce, portfolio, healthcare, beauty, service |
 | `style` | UI styles, colors, effects | glassmorphism, minimalism, dark mode, brutalism |
 | `typography` | Font pairings, Google Fonts | elegant, playful, professional, modern |
+| `local-fonts` | Non-Google fonts: macOS system, foundry (Adobe/H&Co/Klim), free (Fontshare) | helvetica neue, futura, gotham, satoshi, canela, sf mono, self-host, free commercial |
 | `color` | Color palettes by product type | saas, ecommerce, healthcare, beauty, fintech, service |
 | `landing` | Page structure, CTA strategies | hero, hero-centric, testimonial, pricing, social-proof |
 | `chart` | Chart types, library recommendations | trend, comparison, timeline, funnel, pie |
@@ -157,6 +159,59 @@ python3 skills/ui-ux-pro-max/scripts/search.py "<keyword>" --stack react-native
 | `react` | React/Next.js performance | waterfall, bundle, suspense, memo, rerender, cache |
 | `web` | App interface guidelines (iOS/Android/React Native) | accessibilityLabel, touch targets, safe areas, Dynamic Type |
 | `prompt` | AI prompts, CSS keywords | (style name) |
+| `reference` | Real production websites to study & borrow from | industrial, corporate, holding, marine, architecture, medical, saas, cinematic hero, export map |
+| `hero-header` | Real hero + header/slider sections (configs + rebuilds) | hero slider, swiper, transparent header, sticky header, mega menu, autoplay, fraction counter, creative effect, fullscreen hero |
+| `footer` | Real footer sections (structure + rebuilds) | footer columns, newsletter footer, back to top, legal bar, footer contact, cert badges, minimal footer, product-taxonomy columns |
+
+### Real-World Reference Library (`reference` domain)
+
+30 curated production websites (agency-grade corporate/industrial/B2B) with full-page desktop **and** mobile screenshots + extracted design tokens (real palette hex, font stack, animation libs, layout flow). Search it BEFORE designing a sector site to ground the work in proven examples:
+
+```bash
+python3 search.py "industrial manufacturer corporate hero" --domain reference
+```
+
+Each result carries a `Screenshot` path (e.g. `references/vatan-makina-desktop.jpg` + `-mobile.jpg`, relative to `data/`). **Read that image** to see the real layout/spacing/animation before building — the CSV gives tokens + a "What To Steal" note, the screenshot gives the visual.
+
+### Hero + Header / Slider Library (`hero-header` domain)
+
+22 curated production **hero + header** sections, each captured, analysed, and **rebuilt** as a faithful self-contained HTML/CSS clone with a working Swiper. Search it when designing a hero, header, nav bar, or slider:
+
+```bash
+python3 search.py "transparent header fullscreen swiper hero" --domain hero-header
+```
+
+Each result carries: `Header Pattern`, `Hero Pattern`, `Slider Spec` (lib/slides/autoplay/effect/speed/pagination/nav), palette, typography, a "What To Steal" note, a `Screenshot` path (`hero-header/<slug>-desktop.jpg` + `-mobile.jpg`, relative to `data/`), and a `Rebuild` path to the working clone. **Read the screenshot** before building. See `data/hero-header/SLIDER-FEATURES.md` for cross-cutting patterns + copy-paste Swiper recipes.
+
+### Footer Library (`footer` domain)
+
+The same 22 production sites' **footers** — captured, analysed, and **rebuilt** as faithful self-contained responsive HTML/CSS clones. Search it when designing a footer, footer nav, newsletter block, or legal/contact bar:
+
+```bash
+python3 search.py "newsletter footer columns back to top" --domain footer
+```
+
+Each row gives `Footer Type`, `Structure`, `Key Elements`, palette, typography, a "What To Steal" note, a `Screenshot` path (`footer/<slug>-desktop.jpg` + `-mobile.jpg`), and a `Rebuild` path. **Read the screenshot** before building; `data/footer/FOOTER-FEATURES.md` has the patterns + copy-paste layout recipes (4-region footer, floating newsletter pill, back-to-top, minimal legal bar).
+
+### Non-Google Font Library (`local-fonts` domain)
+
+100+ curated **non-Google** typefaces: macOS system fonts (Helvetica Neue, Futura, Avenir, Optima, Gill Sans, Didot, Baskerville, SF Mono…), commercial foundry classics (Gotham, Söhne, Graphik, Canela, Reckless, Minion Pro, Garamond Premier Pro…), and **free-for-commercial** Fontshare families (Satoshi, Switzer, General Sans, Cabinet Grotesk, Clash Display…). Search it when a project wants character beyond the Google Fonts catalog:
+
+```bash
+python3 search.py "luxury high-contrast serif editorial" --domain local-fonts
+```
+
+Each row carries: `Source Type` (macOS System / Foundry commercial / Fontshare free / web-safe), `License`, `Installed Locally` (Yes = already on this machine, in `~/Desktop/fav-fonts/`), `Google Alternative` (the free lookalike to fall back on), and a ready-to-paste **`Usage Marker`**.
+
+**RULE — always declare a non-Google font in the project.** When you use any font from this domain, make it obvious to the reader/team that it is NOT a Google font, so licensing and self-hosting are handled deliberately:
+
+1. Drop the row's `Usage Marker` as a comment right where the font is defined, e.g.
+   ```css
+   /* NON-GOOGLE — H&Co commercial; Montserrat is the free lookalike */
+   :root { --font-display: "Gotham", "Montserrat", sans-serif; }
+   ```
+2. In HTML/Next.js/Tailwind handoffs, add a short **"Fonts"** note listing each non-Google face, its `Source Type`, `License`, and where the files come from (system stack / self-host / Adobe Fonts). Never silently `@import` a Google URL for these — they are not on Google.
+3. Respect the license: **macOS System** and **web-safe** → reference via font stack, no self-host needed. **Fontshare free** → self-host the files freely. **Foundry commercial / Trial** → flag that a license is required before production, and offer the `Google Alternative` as the safe default if no license exists.
 
 ### Available Stacks
 
@@ -257,9 +312,14 @@ Scope notice: The rules below are for App UI (iOS/Android/React Native/Flutter),
 
 ### Icons & Visual Elements
 
+- 默认图标库使用 **Phosphor (`@phosphor-icons/react`)**。`src/ui-ux-pro-max/data/icons.csv` 中列出的只是常用推荐图标，不是完整集合。
+- 当推荐表中找不到合适的图标时：
+  - **优先继续从 Phosphor 的完整图标集中选择任何语义更贴切的图标**；
+  - 如果 Phosphor 也没有理想选项，可以使用 **Heroicons (`@heroicons/react`)** 作为备选，注意保持风格一致（线性/填充、笔画粗细、圆角风格）。
+
 | Rule | Standard | Avoid | Why It Matters |
 |------|----------|--------|----------------|
-| **No Emoji as Structural Icons** | Use vector-based icons (e.g., Lucide, react-native-vector-icons, @expo/vector-icons). | Using emojis (🎨 🚀 ⚙️) for navigation, settings, or system controls. | Emojis are font-dependent, inconsistent across platforms, and cannot be controlled via design tokens. |
+| **No Emoji as Structural Icons** | Use vector-based icons (e.g., Phosphor `@phosphor-icons/react`, Heroicons `@heroicons/react`, react-native-vector-icons, @expo/vector-icons). | Using emojis (🎨 🚀 ⚙️) for navigation, settings, or system controls. | Emojis are font-dependent, inconsistent across platforms, and cannot be controlled via design tokens. |
 | **Vector-Only Assets** | Use SVG or platform vector icons that scale cleanly and support theming. | Raster PNG icons that blur or pixelate. | Ensures scalability, crisp rendering, and dark/light mode adaptability. |
 | **Stable Interaction States** | Use color, opacity, or elevation transitions for press states without changing layout bounds. | Layout-shifting transforms that move surrounding content or trigger visual jitter. | Prevents unstable interactions and preserves smooth motion/perceived quality on mobile. |
 | **Correct Brand Logos** | Use official brand assets and follow their usage guidelines (spacing, color, clear space). | Guessing logo paths, recoloring unofficially, or modifying proportions. | Prevents brand misuse and ensures legal/platform compliance. |
