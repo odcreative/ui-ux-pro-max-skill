@@ -35,9 +35,9 @@ export default {
     extend: {
       colors: {
         brand: { DEFAULT:'#E02420', hover:'#B81A14', press:'#96150F', tint:'#FDF1F0', line:'#F7D5D3' },
-        ink:   { DEFAULT:'#1A1A1A', strong:'#0E0E0E', soft:'#2E2C2A' },
-        canvas:{ DEFAULT:'#FFFFFF', warm:'#FAF8F7', sunk:'#F4F1EF' },
-        text:  { DEFAULT:'#191817', muted:'#6B6560', subtle:'#8A837D' },
+        ink:   { DEFAULT:'#1A1A1A', strong:'#0E0E0E' },
+        muted: '#6B6560', subtle: '#8A837D',
+        canvas:'#FFFFFF', warm:'#FAF8F7', surface:'#FFFFFF', sunk:'#F4F1EF',
         line:  { DEFAULT:'#E7E2DF', strong:'#D3CCC7' },
         success:'#067647', warning:'#B54708', danger:'#9F1239', info:'#175CD3',
       },
@@ -63,9 +63,13 @@ export default {
 | `ink` | `#1A1A1A` | 17.4:1 (AAA) | Başlık, nav, footer, koyu bant |
 
 ### Yüzey ve metin
-`canvas #FFFFFF` · `canvas-warm #FAF8F7` (alternatif bölüm) · `surface-sunk #F4F1EF` (disabled)
-`border #E7E2DF` · `border-strong #D3CCC7`
-`text #191817` (17.7:1) · `text-muted #6B6560` (5.7:1) · `text-subtle #8A837D` (3.7:1 — **yalnız 18px+**)
+`canvas #FFFFFF` · `warm #FAF8F7` (alternatif bölüm) · `surface #FFFFFF` (kart) · `sunk #F4F1EF` (disabled)
+`line #E7E2DF` · `line-strong #D3CCC7`
+`ink #1A1A1A` (17.4:1) · `muted #6B6560` (5.74:1) · `subtle #8A837D` (3.73:1 — **yalnız 18px+**)
+
+> Token adları Tailwind v4 yardımcı sınıflarına doğrudan dönüşür: `bg-brand`, `text-ink`,
+> `text-muted`, `bg-warm`, `border-line`, `bg-brand-tint`. Başlık ve gövde metni **tek bir siyah**
+> (`ink`) kullanır — iki ayrı yakın siyah tutmak sistemde gereksiz karar yükü yaratır.
 
 ### Durum
 | Token | Hex | Beyaz üzerinde | Anlam |

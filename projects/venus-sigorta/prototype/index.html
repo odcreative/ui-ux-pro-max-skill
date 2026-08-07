@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venüs Sigorta — 2 dakikada 12 şirketten teklif</title>
+<meta name="description" content="Plakanızı girin, anlaşmalı sigorta şirketlerinin trafik, kasko, DASK ve sağlık tekliflerini yan yana karşılaştırın. Ücretsiz ve bağlayıcı değildir.">
+<link rel="stylesheet" href="./prototype.css">
+</head>
+<body class="bg-canvas text-ink">
+
+<a href="#teklif" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-md focus:bg-ink focus:px-4 focus:py-2.5 focus:text-white focus:font-semibold">Teklif formuna atla</a>
+
+<!-- Koruma Kemeri motifi — tek kaynak -->
+<svg width="0" height="0" class="absolute" aria-hidden="true">
+  <symbol id="arch" viewBox="0 0 120 32">
+    <path d="M2 30.5C28 6.5 44 3 60 3s32 3.5 58 27.5l-6-1.2C90 11.6 76 9 60 9S30 11.6 8 29.3z"/>
+  </symbol>
+</svg>
+
+<!-- ================= NAV ================= -->
+<header id="siteNav" class="sticky top-0 z-50 border-b border-line bg-canvas/95 backdrop-blur-sm">
+  <div class="mx-auto max-w-site px-5 lg:px-8">
+    <div id="navInner" class="flex h-[72px] items-center justify-between transition-[height] duration-300 ease-brand">
+
+      <a href="#" class="flex shrink-0 flex-col leading-none" aria-label="Venüs Sigorta ana sayfa">
+        <svg class="arch" viewBox="0 0 120 32" width="46" height="12" aria-hidden="true"><use href="#arch"/></svg>
+        <span class="font-heading text-[22px] font-bold tracking-[-0.03em] text-ink">venüs</span>
+        <span class="eyebrow text-[9px] tracking-[0.22em]">Sigorta</span>
+      </a>
+
+      <nav class="hidden items-center gap-1 lg:flex" aria-label="Ana menü">
+        <a href="#" class="rounded-sm px-3.5 py-2 text-[15px] font-semibold text-ink transition-colors duration-150 hover:text-brand">Branşlar</a>
+        <a href="#" class="rounded-sm px-3.5 py-2 text-[15px] font-semibold text-ink transition-colors duration-150 hover:text-brand">Kurumsal</a>
+        <a href="#" class="rounded-sm px-3.5 py-2 text-[15px] font-semibold text-ink transition-colors duration-150 hover:text-brand">Hasar İhbarı</a>
+        <a href="#" class="rounded-sm px-3.5 py-2 text-[15px] font-semibold text-ink transition-colors duration-150 hover:text-brand">İletişim</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="tel:+902165550000" class="hidden items-center gap-2 rounded-sm px-2 py-2 text-[15px] font-semibold text-ink transition-colors duration-150 hover:text-brand md:inline-flex">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4h3l1.5 4-2 1.5a12 12 0 006 6l1.5-2 4 1.5v3a1.5 1.5 0 01-1.7 1.5A17 17 0 013 5.7 1.5 1.5 0 014.5 4z"/></svg>
+          0216 555 00 00
+        </a>
+        <a href="#teklif" class="inline-flex h-11 items-center justify-center rounded-md bg-brand px-5 text-[15px] font-semibold text-white transition-colors duration-150 hover:bg-brand-hover active:bg-brand-press">Teklif Al</a>
+        <button id="menuBtn" type="button" class="inline-flex size-11 items-center justify-center rounded-md border border-line-strong text-ink lg:hidden" aria-expanded="false" aria-controls="mobileMenu" aria-label="Menüyü aç">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mobileMenu" class="hidden border-t border-line bg-canvas lg:hidden">
+    <nav class="mx-auto flex max-w-site flex-col px-5 py-3" aria-label="Mobil menü">
+      <a href="#" class="border-b border-line py-3.5 text-base font-semibold text-ink">Branşlar</a>
+      <a href="#" class="border-b border-line py-3.5 text-base font-semibold text-ink">Kurumsal</a>
+      <a href="#" class="border-b border-line py-3.5 text-base font-semibold text-ink">Hasar İhbarı</a>
+      <a href="#" class="border-b border-line py-3.5 text-base font-semibold text-ink">İletişim</a>
+      <a href="tel:+902165550000" class="py-3.5 text-base font-semibold text-brand">0216 555 00 00</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="relative overflow-hidden bg-warm">
+  <svg class="arch pointer-events-none absolute -top-16 -right-24 w-[560px] opacity-[0.05]" viewBox="0 0 120 32" aria-hidden="true"><use href="#arch"/></svg>
+
+  <div class="relative mx-auto max-w-site px-5 py-12 lg:px-8 lg:py-24">
+    <div class="grid items-center gap-10 lg:grid-cols-[1fr_440px] lg:gap-16">
+
+      <!-- Sol: mesaj -->
+      <div>
+        <p class="eyebrow mb-3">27 yıldır yanınızda</p>
+        <h1 class="text-h1 max-w-[16ch] font-bold">2 dakikada 12 şirketten teklif alın</h1>
+        <p class="mt-5 max-w-[52ch] text-lead text-muted">
+          Plakanızı girin, anlaşmalı sigorta şirketlerinin tekliflerini yan yana karşılaştırın.
+          Ücretsizdir ve sizi bağlamaz.
+        </p>
+
+        <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:max-w-[34rem]">
+          <li class="flex items-start gap-2.5 text-[15px]">
+            <svg class="mt-1 shrink-0 text-brand" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>SEDDK ruhsatlı bağımsız acente</span>
+          </li>
+          <li class="flex items-start gap-2.5 text-[15px]">
+            <svg class="mt-1 shrink-0 text-brand" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>48.000+ düzenlenen poliçe</span>
+          </li>
+          <li class="flex items-start gap-2.5 text-[15px]">
+            <svg class="mt-1 shrink-0 text-brand" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Hasarda tek muhatap: biz</span>
+          </li>
+          <li class="flex items-start gap-2.5 text-[15px]">
+            <svg class="mt-1 shrink-0 text-brand" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Ödemede 12 aya varan taksit</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Sağ: hızlı teklif kartı -->
+      <div id="teklif" class="scroll-mt-24 rounded-xl border border-line bg-surface p-5 shadow-lg sm:p-7">
+
+        <div id="formWrap">
+          <div class="mb-5 flex items-baseline justify-between gap-3">
+            <h2 class="font-heading text-[22px] font-bold">Hızlı teklif</h2>
+            <span class="text-sm text-muted">≈ 2 dakika</span>
+          </div>
+
+          <div role="tablist" aria-label="Sigorta branşı" class="-mx-1 mb-6 flex gap-1 overflow-x-auto border-b border-line">
+            <button role="tab" id="tab-trafik" aria-controls="panel-trafik" aria-selected="true"  tabindex="0"  data-tab class="-mb-px shrink-0 border-b-2 px-3.5 py-2.5 text-[15px] font-semibold transition-colors duration-150 border-brand text-ink">Trafik</button>
+            <button role="tab" id="tab-kasko"  aria-controls="panel-kasko"  aria-selected="false" tabindex="-1" data-tab class="-mb-px shrink-0 border-b-2 px-3.5 py-2.5 text-[15px] font-semibold transition-colors duration-150 border-transparent text-muted hover:text-ink">Kasko</button>
+            <button role="tab" id="tab-dask"   aria-controls="panel-dask"   aria-selected="false" tabindex="-1" data-tab class="-mb-px shrink-0 border-b-2 px-3.5 py-2.5 text-[15px] font-semibold transition-colors duration-150 border-transparent text-muted hover:text-ink">DASK</button>
+            <button role="tab" id="tab-saglik" aria-controls="panel-saglik" aria-selected="false" tabindex="-1" data-tab class="-mb-px shrink-0 border-b-2 px-3.5 py-2.5 text-[15px] font-semibold transition-colors duration-150 border-transparent text-muted hover:text-ink">Sağlık</button>
+          </div>
+
+          <form id="quoteForm" novalidate>
+
+            <!-- TRAFİK -->
+            <div role="tabpanel" id="panel-trafik" aria-labelledby="tab-trafik" data-panel>
+              <div class="mb-4">
+                <label for="trafik-plaka" class="mb-1.5 block text-sm font-semibold">Plaka</label>
+                <input id="trafik-plaka" name="plaka" type="text" data-validate="plaka" autocomplete="off" spellcheck="false"
+                       placeholder="34 ABC 123" aria-describedby="trafik-plaka-hint"
+                       class="h-12 w-full rounded-md border border-line-strong bg-surface px-3.5 text-[15px] uppercase transition-colors duration-150 placeholder:normal-case placeholder:text-subtle focus:border-brand focus:ring-[3px] focus:ring-brand/15 focus:outline-none aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger-bg">
+                <p id="trafik-plaka-hint" class="mt-1.5 text-sm text-muted">Ruhsatta yazan şekliyle girin.</p>
+                <p data-error class="mt-1.5 hidden items-center gap-1.5 text-sm font-semibold text-danger" role="alert"></p>
+              </div>
+              <div class="mb-4">
+                <label for="trafik-tc" class="mb-1.5 block text-sm font-semibold">TC Kimlik / Vergi No</label>
+                <input id="trafik-tc" name="tc" type="text" data-validate="tckn" inputmode="numeric" autocomplete="off" maxlength="11"
+                       placeholder="11 haneli TC veya 10 haneli VKN" aria-describedby="trafik-tc-hint"
+                       class="h-12 w-full rounded-md border border-line-strong bg-surface px-3.5 text-[15px] transition-colors duration-150 placeholder:text-subtle focus:border-brand focus:ring-[3px] focus:ring-brand/15 focus:outline-none aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger-bg">
+                <p id="trafik-tc-hint" class="mt-1.5 text-sm text-muted">Ruhsat sahibinin kimlik numarası.</p>
+                <p data-error class="mt-1.5 hidden items-center gap-1.5 text-sm font-semibold text-danger" role="alert"></p>
+              </div>
+            </div>
+
+            <!-- KASKO -->
+            <div role="tabpanel" id="panel-kasko" aria-labelledby="tab-kasko" data-panel hidden>
+              <div class="mb-4">
+                <label for="kasko-plaka" class="mb-1.5 block text-sm font-semibold">Plaka</label>
+                <input id="kasko-plaka" name="plaka" type="text" data-validate="plaka" autocomplete="off" spellcheck="false"
+                       placeholder="34 ABC 123" aria-describedby="kasko-plaka-hint"
+                       class="h-12 w-full rounded-md border border-line-strong bg-surface px-3.5 text-[15px] uppercase transition-colors duration-150 placeholder:normal-case placeholder:text-subtle focus:border-brand focus:ring-[3px] focus:ring-brand/15 focus:outline-none aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger-bg">
+                <p id="kasko-plaka-hint" class="mt-1.5 text-sm text-muted">Kasko için aracın hasarsızlık kademesi otomatik sorgulanır.</p>
+                <p data-error class="mt-1.5 hidden items-center gap-1.5 text-sm font-semibold text-danger" role="alert"></p>
+              </div>
+              <div class="mb-4">
+                <label for="kasko-tc" class="mb-1.5 block text-sm font-semibold">TC Kimlik / Vergi No</label>
+                <input id="kasko-tc" name="tc" type="text" data-validate="tckn" inputmode="numeric" autocomplete="off" maxlength="11"
+                       placeholder="11 haneli TC veya 10 haneli VKN"
+                       class="h-12 w-full rounded-md border border-line-strong bg-surface px-3.5 text-[15px] transition-colors duration-150 placeholder:text-subtle focus:border-brand focus:ring-[3px] focus:ring-brand/15 focus:outline-none aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger-bg">
+                <p data-error class="mt-1.5 hidden items-center gap-1.5 text-sm font-semibold text-danger" role="alert"></p>
+              </div>
+            </div>
+
+            <!-- DASK -->
+            <div role="tabpanel" id="panel-dask" aria-labelledby="tab-dask" data-panel hidden>
+              <div class="mb-4">
+                <label for="dask-tc" class="mb-1.5 block text-sm font-semibold">TC Kimlik No</label>
+                <input id="dask-tc" name="tc" type="text" data-validate="tckn" inputmode="numeric" autocomplete="off" maxlength="11"
+                       placeholder="11 haneli TC kimlik numarası"
+                       class="h-12 w-full rounded-md border border-line-strong bg-surface px-3.5 text-[15px] transition-colors duration-150 placeholder:text-subtle focus:border-brand focus:ring-[3px] focus:ring-brand/15 focus:outline-none aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger-bg">
+                <p data-error class="mt-1.5 hidden items-center gap-1.5 text-sm font-semibold text-danger" role="alert"></p>
+              </div>
+              <div class="mb-4">
+                <label for="dask-il" class="mb-1.5 block text-sm font-semibold">Konutun bulunduğu il</label>
+                <select id="dask-il" name="il" data-validate="required" aria-describedby="dask-il-hint"
+                        class="h-12 w-full rounded-md border border-line-strong bg-surface px-3 text-[15px] transition-colors duration-150 focus:border-brand focus:ring-[3px] focus:ring-brand/15 focus:outline-none aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger-bg">
+                  <option value="">İl seçin</option>
+                </select>
+                <p id="dask-il-hint" class="mt-1.5 text-sm text-muted">Adres detayını sonraki adımda alacağız.</p>
+                <p data-error class="mt-1.5 hidden items-center gap-1.5 text-sm font-semibold text-danger" role="alert"></p>
+              </div>
+            </div>
+
+            <!-- SAĞLIK -->
+            <div role="tabpanel" id="panel-saglik" aria-labelledby="tab-saglik" data-panel hidden>
+              <div class="mb-4">
+                <label for="saglik-tc" class="mb-1.5 block text-sm font-semibold">TC Kimlik No</label>
+                <input id="saglik-tc" name="tc" type="text" data-validate="tckn" inputmode="numeric" autocomplete="off" maxlength="11"
+                       placeholder="11 haneli TC kimlik numarası"
+                       class="h-12 w-full rounded-md border border-line-strong bg-surface px-3.5 text-[15px] transition-colors duration-150 placeholder:text-subtle focus:border-brand focus:ring-[3px] focus:ring-brand/15 focus:outline-none aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger-bg">
+                <p data-error class="mt-1.5 hidden items-center gap-1.5 text-sm font-semibold text-danger" role="alert"></p>
+              </div>
+              <div class="mb-4">
+                <label for="saglik-dogum" class="mb-1.5 block text-sm font-semibold">Doğum tarihi</label>
+                <input id="saglik-dogum" name="dogum" type="date" data-validate="dogum" aria-describedby="saglik-dogum-hint"
+                       class="h-12 w-full rounded-md border border-line-strong bg-surface px-3.5 text-[15px] transition-colors duration-150 focus:border-brand focus:ring-[3px] focus:ring-brand/15 focus:outline-none aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger-bg">
+                <p id="saglik-dogum-hint" class="mt-1.5 text-sm text-muted">Prim hesabı yaşa göre değişir.</p>
+                <p data-error class="mt-1.5 hidden items-center gap-1.5 text-sm font-semibold text-danger" role="alert"></p>
+              </div>
+            </div>
+
+            <!-- KVKK -->
+            <div class="mt-5">
+              <label class="flex cursor-pointer items-start gap-3">
+                <input id="kvkk" type="checkbox" data-validate="consent"
+                       class="mt-0.5 size-5 shrink-0 accent-brand">
+                <span class="text-sm leading-relaxed text-muted">
+                  Kişisel verilerimin teklif oluşturma amacıyla işlenmesine ve tarafımla iletişime geçilmesine onay veriyorum.
+                  <a href="#" class="font-semibold text-brand underline underline-offset-2">Aydınlatma Metni</a>
+                </span>
+              </label>
+              <p data-error class="mt-1.5 hidden items-center gap-1.5 text-sm font-semibold text-danger" role="alert"></p>
+            </div>
+
+            <button type="submit"
+                    class="mt-5 inline-flex h-14 w-full items-center justify-center gap-2 rounded-md bg-brand text-base font-semibold text-white transition-colors duration-150 hover:bg-brand-hover active:bg-brand-press">
+              <span id="submitLabel">Teklifleri Getir</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+            </button>
+
+            <p class="mt-3 flex items-center justify-center gap-1.5 text-sm text-muted">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
+              Bilgileriniz 256-bit SSL ile korunur
+            </p>
+          </form>
+        </div>
+
+        <!-- Başarı durumu -->
+        <div id="successWrap" class="hidden text-center" role="status" aria-live="polite">
+          <div class="mx-auto mb-4 flex size-14 items-center justify-center rounded-md bg-success-bg text-success">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          </div>
+          <h2 class="font-heading text-[22px] font-bold">Teklifleriniz hazırlanıyor</h2>
+          <p class="mx-auto mt-2 max-w-[36ch] text-muted">
+            <span id="successBranch">Trafik</span> sigortası için anlaşmalı şirketlere sorgu gönderildi.
+            Sonuçlar birkaç saniye içinde listelenecek.
+          </p>
+          <dl id="successData" class="mt-5 grid gap-2 rounded-lg border border-line bg-warm p-4 text-left text-sm"></dl>
+          <button type="button" id="resetBtn" class="mt-5 inline-flex h-12 items-center justify-center rounded-md border border-line-strong px-5 text-[15px] font-semibold text-ink transition-colors duration-150 hover:border-ink hover:bg-warm">
+            Formu düzenle
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GÜVEN ŞERİDİ ================= -->
+<section class="border-b border-line bg-canvas py-9" aria-labelledby="partners">
+  <div class="mx-auto max-w-site px-5 lg:px-8">
+    <p id="partners" class="eyebrow mb-5 text-center">Anlaşmalı sigorta şirketleri</p>
+    <ul class="flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
+      <li class="font-heading text-lg font-bold tracking-tight text-subtle">ANADOLU</li>
+      <li class="font-heading text-lg font-bold tracking-tight text-subtle">ALLIANZ</li>
+      <li class="font-heading text-lg font-bold tracking-tight text-subtle">AXA</li>
+      <li class="font-heading text-lg font-bold tracking-tight text-subtle">HDI</li>
+      <li class="font-heading text-lg font-bold tracking-tight text-subtle">MAPFRE</li>
+      <li class="font-heading text-lg font-bold tracking-tight text-subtle">SOMPO</li>
+      <li class="font-heading text-lg font-bold tracking-tight text-subtle">QUICK</li>
+    </ul>
+    <p class="mt-5 text-center text-sm text-subtle">Yer tutucu — gerçek logolar marka kılavuzundan yerleştirilecek.</p>
+  </div>
+</section>
+</main>
+
+<!-- ================= MOBİL SABİT CTA ================= -->
+<div id="mobileCta" class="fixed inset-x-0 bottom-0 z-40 translate-y-full border-t border-line bg-canvas/95 p-3 backdrop-blur-sm transition-transform duration-300 ease-brand lg:hidden">
+  <a href="#teklif" class="inline-flex h-13 w-full items-center justify-center rounded-md bg-brand text-base font-semibold text-white">
+    2 dakikada teklif al
+  </a>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ---------- İl listesi ---------- */
+  const ILLER = ['Adana','Adıyaman','Afyonkarahisar','Ağrı','Amasya','Ankara','Antalya','Artvin','Aydın','Balıkesir','Bilecik','Bingöl','Bitlis','Bolu','Burdur','Bursa','Çanakkale','Çankırı','Çorum','Denizli','Diyarbakır','Edirne','Elazığ','Erzincan','Erzurum','Eskişehir','Gaziantep','Giresun','Gümüşhane','Hakkâri','Hatay','Isparta','Mersin','İstanbul','İzmir','Kars','Kastamonu','Kayseri','Kırklareli','Kırşehir','Kocaeli','Konya','Kütahya','Malatya','Manisa','Kahramanmaraş','Mardin','Muğla','Muş','Nevşehir','Niğde','Ordu','Rize','Sakarya','Samsun','Siirt','Sinop','Sivas','Tekirdağ','Tokat','Trabzon','Tunceli','Şanlıurfa','Uşak','Van','Yozgat','Zonguldak','Aksaray','Bayburt','Karaman','Kırıkkale','Batman','Şırnak','Bartın','Ardahan','Iğdır','Yalova','Karabük','Kilis','Osmaniye','Düzce'];
+  const ilSelect = document.getElementById('dask-il');
+  ILLER.slice().sort((a, b) => a.localeCompare(b, 'tr')).forEach(il => {
+    const o = document.createElement('option');
+    o.value = il; o.textContent = il;
+    ilSelect.appendChild(o);
+  });
+
+  /* ---------- Doğrulayıcılar ---------- */
+
+  // Türk plakası: 2 hane il + 1-3 harf + rakam.
+  // Geçerli kombinasyonlar: 1 harf+4 rakam, 2 harf+3-4 rakam, 3 harf+2-3 rakam.
+  function formatPlate(raw) {
+    const v = raw.toUpperCase().replace(/[^0-9A-Z]/g, '');
+    const m = v.match(/^(\d{0,2})([A-Z]{0,3})(\d{0,4})/);
+    if (!m) return v;
+    return [m[1], m[2], m[3]].filter(Boolean).join(' ');
+  }
+  function validPlate(v) {
+    const m = v.replace(/\s/g, '').match(/^(\d{2})([A-Z]{1,3})(\d{2,4})$/);
+    if (!m) return false;
+    const il = parseInt(m[1], 10);
+    if (il < 1 || il > 81) return false;
+    const L = m[2].length, D = m[3].length;
+    return (L === 1 && D === 4) || (L === 2 && D >= 3 && D <= 4) || (L === 3 && D >= 2 && D <= 3);
+  }
+
+  // TC kimlik numarası — resmî kontrol algoritması. Yazım hatasını sunucuya gitmeden yakalar.
+  function validTCKN(v) {
+    if (!/^[1-9]\d{10}$/.test(v)) return false;
+    const d = v.split('').map(Number);
+    const odd = d[0] + d[2] + d[4] + d[6] + d[8];
+    const even = d[1] + d[3] + d[5] + d[7];
+    if ((((odd * 7) - even) % 10 + 10) % 10 !== d[9]) return false;
+    const sum10 = d.slice(0, 10).reduce((a, b) => a + b, 0);
+    return sum10 % 10 === d[10];
+  }
+  // Kurumsal müşteri 10 haneli vergi numarası girebilir.
+  function validTcOrVkn(v) {
+    const s = v.replace(/\D/g, '');
+    if (s.length === 10) return /^[1-9]\d{9}$/.test(s);
+    return validTCKN(s);
+  }
+
+  function validDogum(v) {
+    if (!v) return false;
+    const d = new Date(v);
+    if (Number.isNaN(d.getTime())) return false;
+    const now = new Date();
+    const yas = (now - d) / (365.25 * 24 * 3600 * 1000);
+    return yas >= 0 && yas <= 110;
+  }
+
+  const RULES = {
+    plaka:    { test: validPlate,    msg: 'Geçerli bir plaka girin. Örnek: 34 ABC 123' },
+    tckn:     { test: validTcOrVkn,  msg: '11 haneli TC kimlik veya 10 haneli vergi numarası girin.' },
+    dogum:    { test: validDogum,    msg: 'Geçerli bir doğum tarihi seçin.' },
+    required: { test: v => v.trim() !== '', msg: 'Bu alanı doldurun.' },
+    consent:  { test: null,          msg: 'Devam etmek için onay vermeniz gerekiyor.' }
+  };
+
+  const ERR_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>';
+
+  function errorNodeFor(el) {
+    const scope = el.type === 'checkbox' ? el.closest('div') : el.parentElement;
+    return scope ? scope.querySelector('[data-error]') : null;
+  }
+  function showError(el, msg) {
+    el.setAttribute('aria-invalid', 'true');
+    const n = errorNodeFor(el);
+    if (n) { n.innerHTML = ERR_ICON + '<span>' + msg + '</span>'; n.classList.remove('hidden'); n.classList.add('flex'); }
+  }
+  function clearError(el) {
+    el.removeAttribute('aria-invalid');
+    const n = errorNodeFor(el);
+    if (n) { n.classList.add('hidden'); n.classList.remove('flex'); n.innerHTML = ''; }
+  }
+  function checkField(el) {
+    const rule = RULES[el.dataset.validate];
+    if (!rule) return true;
+    const ok = el.type === 'checkbox' ? el.checked : rule.test(el.value);
+    if (ok) { clearError(el); return true; }
+    showError(el, rule.msg);
+    return false;
+  }
+
+  /* ---------- Sekmeler ---------- */
+  const tabs = [...document.querySelectorAll('[data-tab]')];
+  const panels = [...document.querySelectorAll('[data-panel]')];
+  const ACTIVE = ['border-brand', 'text-ink'];
+  const IDLE = ['border-transparent', 'text-muted', 'hover:text-ink'];
+
+  function selectTab(tab, focus = true) {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      t.classList.remove(...(on ? IDLE : ACTIVE));
+      t.classList.add(...(on ? ACTIVE : IDLE));
+    });
+    panels.forEach(p => { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+    if (focus) tab.focus();
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => selectTab(tab, false));
+    tab.addEventListener('keydown', e => {
+      const map = { ArrowRight: 1, ArrowLeft: -1, Home: 'first', End: 'last' };
+      if (!(e.key in map)) return;
+      e.preventDefault();
+      const step = map[e.key];
+      const next = step === 'first' ? tabs[0]
+                 : step === 'last' ? tabs[tabs.length - 1]
+                 : tabs[(i + step + tabs.length) % tabs.length];
+      selectTab(next);
+    });
+  });
+
+  /* ---------- Alan davranışları ---------- */
+  document.querySelectorAll('[data-validate]').forEach(el => {
+    if (el.dataset.validate === 'plaka') {
+      el.addEventListener('input', () => {
+        const start = el.selectionStart, before = el.value;
+        el.value = formatPlate(el.value);
+        if (el.value !== before) {
+          const delta = el.value.length - before.length;
+          el.setSelectionRange(start + delta, start + delta);
+        }
+      });
+    }
+    if (el.dataset.validate === 'tckn') {
+      el.addEventListener('input', () => { el.value = el.value.replace(/\D/g, '').slice(0, 11); });
+    }
+    // Hata yalnız alandan çıkınca gösterilir; yazarken temizlenir. Yazarken uyarmak sinir bozucudur.
+    el.addEventListener('blur', () => { if (el.value || el.checked) checkField(el); });
+    el.addEventListener('input', () => { if (el.getAttribute('aria-invalid')) clearError(el); });
+    el.addEventListener('change', () => { if (el.getAttribute('aria-invalid')) clearError(el); });
+  });
+
+  /* ---------- Gönderim ---------- */
+  const form = document.getElementById('quoteForm');
+  const formWrap = document.getElementById('formWrap');
+  const successWrap = document.getElementById('successWrap');
+  const successData = document.getElementById('successData');
+  const successBranch = document.getElementById('successBranch');
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const activePanel = panels.find(p => !p.hidden);
+    const fields = [...activePanel.querySelectorAll('[data-validate]'), document.getElementById('kvkk')];
+
+    let firstBad = null;
+    fields.forEach(el => { if (!checkField(el) && !firstBad) firstBad = el; });
+    if (firstBad) { firstBad.focus(); return; }
+
+    const tab = tabs.find(t => t.getAttribute('aria-selected') === 'true');
+    successBranch.textContent = tab.textContent.trim();
+    successData.innerHTML = '';
+    activePanel.querySelectorAll('[data-validate]').forEach(el => {
+      const label = activePanel.querySelector('label[for="' + el.id + '"]');
+      const dt = document.createElement('dt');
+      dt.className = 'text-muted';
+      dt.textContent = label ? label.textContent.trim() : el.name;
+      const dd = document.createElement('dd');
+      dd.className = 'font-semibold';
+      dd.textContent = el.value;
+      const row = document.createElement('div');
+      row.className = 'flex justify-between gap-4';
+      row.append(dt, dd);
+      successData.appendChild(row);
+    });
+
+    formWrap.classList.add('hidden');
+    successWrap.classList.remove('hidden');
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    successWrap.classList.add('hidden');
+    formWrap.classList.remove('hidden');
+  });
+
+  /* ---------- Nav daralma ---------- */
+  const navInner = document.getElementById('navInner');
+  const onScroll = () => navInner.classList.toggle('h-16', window.scrollY > 12);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Mobil menü ---------- */
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => {
+    const open = menuBtn.getAttribute('aria-expanded') === 'true';
+    menuBtn.setAttribute('aria-expanded', String(!open));
+    mobileMenu.classList.toggle('hidden', open);
+  });
+
+  /* ---------- Mobil sabit CTA: form görünmediğinde belirir ---------- */
+  const mobileCta = document.getElementById('mobileCta');
+  new IntersectionObserver(([entry]) => {
+    mobileCta.classList.toggle('translate-y-full', entry.isIntersecting);
+  }, { threshold: 0.15 }).observe(document.getElementById('teklif'));
+})();
+</script>
+</body>
+</html>

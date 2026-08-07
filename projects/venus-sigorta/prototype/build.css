@@ -1,0 +1,8 @@
+/* Prototip derleme girişi.
+   Tek doğruluk kaynağı design-system/theme.css'tir; burada yalnız
+   taranacak dosyalar bildirilir.
+
+   npx @tailwindcss/cli -i build.css -o prototype.css --watch
+*/
+@import "../design-system/theme.css";
+@source "./index.html";
