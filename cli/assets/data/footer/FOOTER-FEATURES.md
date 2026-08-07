@@ -128,3 +128,13 @@ Almost every footer follows the same vertical stack:
 - **Utility flourishes** → back-to-top circle (nurtel), accordion (merkezmotor), Merkez/Fabrika tab (chemplast), vertical rail (trendbayrak) — small touches that read as "designed".
 
 *Generated for the ui-ux-pro-max `footer` domain. Each rebuild is a standalone, responsive reference in `rebuilds/<slug>/footer.html`.*
+
+## 5. Cevikbas addition (floating billboard footer — #23)
+
+**Pattern: footer as a floating rounded-3xl navy billboard.** The panel keeps side margins (`margin:0 90px`, mobile 16px) so the light page bg frames it; the legal bar lives OUTSIDE the panel.
+
+- Order inside: mission headline (brand promise, 2-tone: white + sky `#CAD6EA`) → brand + 3 address blocks → arrow-bulleted link columns → right rail of glass cards.
+- Right rail = conversion + social proof: a "Right now **N** people browsing / 234,000 views to date" live counter card, and a "Want to see our facility? → Get Directions" card with a glowing red pill (`box-shadow:0 0 50px rgba(220,38,38,.8)`).
+- Every link gets a red chevron that nudges right on hover (`svg{transition:transform .2s}` + `a:hover svg{transform:translateX(4px)}`).
+- A machinery photo is blended into the panel top with `mix-blend-mode:screen` + low opacity — texture without a second color zone.
+- Aurora glow via stacked radial-gradients on `::before` (sky top-right, faint red bottom-left).
