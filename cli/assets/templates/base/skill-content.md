@@ -4,28 +4,17 @@
 {{QUICK_REFERENCE}}
 # Prerequisites
 
-Check if Python is installed:
+The bundled scripts require Python 3 (standard library only — no third-party packages, no network access). Check if it is available:
 
 ```bash
 python3 --version || python --version
 ```
 
-If Python is not installed, install it based on user's OS:
+If Python is not installed, **do not install it yourself**. Stop and ask the user to install Python 3 using their preferred method (e.g. from [python.org](https://www.python.org/downloads/) or their OS package manager), then continue once it is available. Never run package-manager or system-modifying commands (`sudo`, `brew`, `apt`, `winget`, etc.) on the user's machine for this skill.
 
-**macOS:**
-```bash
-brew install python3
-```
+If the user prefers not to install Python, skip the CLI searches and rely on the Quick Reference sections above.
 
-**Ubuntu/Debian:**
-```bash
-sudo apt update && sudo apt install python3
-```
-
-**Windows:**
-```powershell
-winget install Python.Python.3.12
-```
+> **Note:** On Windows, use `python` instead of `python3` to run scripts (e.g., `python scripts/search.py` instead of `python3 scripts/search.py`).
 
 ---
 
@@ -53,14 +42,19 @@ Extract key information from user request:
 - **Product type**: Entertainment (social, video, music, gaming), Tool (scanner, editor, converter), Productivity (task manager, notes, calendar), or hybrid
 - **Target audience**: C-end consumer users; consider age group, usage context (commute, leisure, work)
 - **Style keywords**: playful, vibrant, minimal, dark mode, content-first, immersive, etc.
-- **Stack**: React Native (this project's only tech stack)
+- **Stack**: whatever the user is actually building with — infer it from the project
+  (package.json, existing files, explicit request) or ask. Then load its rules with
+  `--stack <name>` (see "Available Stacks"). Do not assume React Native.
+- **Platform**: web or native app. Several sections below are scoped to App UI
+  (iOS/Android/React Native/Flutter) and do not apply to desktop-web work —
+  safe areas, haptics, bottom nav and Dynamic Type are mobile-only concerns.
 
 ### Step 2: Generate Design System (REQUIRED)
 
 **Always start with `--design-system`** to get comprehensive recommendations with reasoning:
 
 ```bash
-python3 skills/ui-ux-pro-max/scripts/search.py "<product_type> <industry> <keywords>" --design-system [-p "Project Name"]
+python3 {{SCRIPT_PATH}} "<product_type> <industry> <keywords>" --design-system [-p "Project Name"]
 ```
 
 This command:
@@ -71,7 +65,7 @@ This command:
 
 **Example:**
 ```bash
-python3 skills/ui-ux-pro-max/scripts/search.py "beauty spa wellness service" --design-system -p "Serenity Spa"
+python3 {{SCRIPT_PATH}} "beauty spa wellness service" --design-system -p "Serenity Spa"
 ```
 
 ### Step 2b: Persist Design System (Master + Overrides Pattern)
@@ -79,7 +73,7 @@ python3 skills/ui-ux-pro-max/scripts/search.py "beauty spa wellness service" --d
 To save the design system for **hierarchical retrieval across sessions**, add `--persist`:
 
 ```bash
-python3 skills/ui-ux-pro-max/scripts/search.py "<query>" --design-system --persist -p "Project Name"
+python3 {{SCRIPT_PATH}} "<query>" --design-system --persist -p "Project Name"
 ```
 
 This creates:
@@ -88,7 +82,7 @@ This creates:
 
 **With page-specific override:**
 ```bash
-python3 skills/ui-ux-pro-max/scripts/search.py "<query>" --design-system --persist -p "Project Name" --page "dashboard"
+python3 {{SCRIPT_PATH}} "<query>" --design-system --persist -p "Project Name" --page "dashboard"
 ```
 
 This also creates:
@@ -108,12 +102,35 @@ If not, use the Master rules exclusively.
 Now, generate the code...
 ```
 
+### Step 2c: Design Dials (optional)
+
+Three optional 1-10 sliders that tune `--design-system` output without changing your query. Add any combination of them to the same command:
+
+```bash
+python3 {{SCRIPT_PATH}} "<query>" --design-system --variance <1-10> --motion <1-10> --density <1-10>
+```
+
+| Dial | Low (1-3) | Mid (4-7) | High (8-10) |
+|------|-----------|-----------|-------------|
+| `--variance` | Centered / minimal (biases toward Minimalism-style categories) | Balanced / modern | Bold / asymmetric (biases toward Brutalism, Bento Grids) |
+| `--motion` | Subtle micro-interactions | Standard scroll/stagger motion | Complex choreography (pin, Flip, SplitText) |
+| `--density` | Spacious (24-96px spacing scale) | Standard (16-64px, current default) | Dense/dashboard (8-32px spacing scale) |
+
+- `--motion` attaches a ready-to-use GSAP snippet (with framework notes, Do/Don't, and performance notes) pulled from `--domain gsap`, matched to the resolved tier (Subtle/Standard/Complex).
+- `--density` overrides the `--space-*` CSS variable table in the ASCII/markdown/MASTER.md output — use it for dashboards (high) vs. marketing pages (low) without hand-editing tokens.
+- Leaving a dial unset keeps that part of the output exactly as it was before (no behavior change).
+
+**Example:**
+```bash
+python3 {{SCRIPT_PATH}} "internal analytics dashboard" --design-system --variance 8 --motion 7 --density 8 -p "Ops Console"
+```
+
 ### Step 3: Supplement with Detailed Searches (as needed)
 
 After getting the design system, use domain searches to get additional details:
 
 ```bash
-python3 skills/ui-ux-pro-max/scripts/search.py "<keyword>" --domain <domain> [-n <max_results>]
+python3 {{SCRIPT_PATH}} "<keyword>" --domain <domain> [-n <max_results>]
 ```
 
 **When to use detailed searches:**
@@ -124,20 +141,25 @@ python3 skills/ui-ux-pro-max/scripts/search.py "<keyword>" --domain <domain> [-n
 | More style options | `style` | `--domain style "glassmorphism dark"` |
 | Color palettes | `color` | `--domain color "entertainment vibrant"` |
 | Font pairings | `typography` | `--domain typography "playful modern"` |
-| Non-Google / local / foundry fonts | `local-fonts` | `--domain local-fonts "free geometric self-host"` |
 | Chart recommendations | `chart` | `--domain chart "real-time dashboard"` |
 | UX best practices | `ux` | `--domain ux "animation accessibility"` |
 | Landing structure | `landing` | `--domain landing "hero social-proof"` |
 | React Native perf | `react` | `--domain react "rerender memo list"` |
 | App interface a11y | `web` | `--domain web "accessibilityLabel touch safe-areas"` |
-| AI prompt / CSS keywords | `prompt` | `--domain prompt "minimalism"` |
+| Icon suggestions | `icons` | `--domain icons "navigation arrows"` |
+| Individual Google Fonts | `google-fonts` | `--domain google-fonts "variable sans serif"` |
+| GSAP animation snippets | `gsap` | `--domain gsap "scroll reveal stagger"` |
+| Non-Google / local / foundry fonts | `local-fonts` | `--domain local-fonts "free geometric self-host"` |
+| Real production sites to borrow from | `reference` | `--domain reference "industrial corporate hero"` |
+| Real hero + header/slider sections | `hero-header` | `--domain hero-header "transparent header swiper"` |
+| Real footer sections | `footer` | `--domain footer "newsletter footer columns"` |
 
-### Step 4: Stack Guidelines (React Native)
+### Step 4: Stack Guidelines
 
-Get React Native implementation-specific best practices:
+Get implementation-specific best practices for the user's stack:
 
 ```bash
-python3 skills/ui-ux-pro-max/scripts/search.py "<keyword>" --stack react-native
+python3 {{SCRIPT_PATH}} "<keyword>" --stack <stack>
 ```
 
 ---
@@ -151,73 +173,39 @@ python3 skills/ui-ux-pro-max/scripts/search.py "<keyword>" --stack react-native
 | `product` | Product type recommendations | SaaS, e-commerce, portfolio, healthcare, beauty, service |
 | `style` | UI styles, colors, effects | glassmorphism, minimalism, dark mode, brutalism |
 | `typography` | Font pairings, Google Fonts | elegant, playful, professional, modern |
-| `local-fonts` | Non-Google fonts: macOS system, foundry (Adobe/H&Co/Klim), free (Fontshare) | helvetica neue, futura, gotham, satoshi, canela, sf mono, self-host, free commercial |
 | `color` | Color palettes by product type | saas, ecommerce, healthcare, beauty, fintech, service |
 | `landing` | Page structure, CTA strategies | hero, hero-centric, testimonial, pricing, social-proof |
 | `chart` | Chart types, library recommendations | trend, comparison, timeline, funnel, pie |
 | `ux` | Best practices, anti-patterns | animation, accessibility, z-index, loading |
+| `gsap` | GSAP animation skeletons by intensity tier | scroll reveal, stagger, magnetic cursor, page transition |
 | `react` | React/Next.js performance | waterfall, bundle, suspense, memo, rerender, cache |
 | `web` | App interface guidelines (iOS/Android/React Native) | accessibilityLabel, touch targets, safe areas, Dynamic Type |
-| `prompt` | AI prompts, CSS keywords | (style name) |
+| `icons` | Icon recommendations with import code | arrow, navigation, lucide, phosphor |
+| `google-fonts` | Individual Google Fonts lookup | sans serif, monospace, japanese, variable font, popular |
+| `local-fonts` | Non-Google fonts: macOS system, foundry (Adobe/H&Co/Klim), free (Fontshare) | helvetica neue, futura, gotham, satoshi, canela, sf mono, self-host, free commercial |
 | `reference` | Real production websites to study & borrow from | industrial, corporate, holding, marine, architecture, medical, saas, cinematic hero, export map |
 | `hero-header` | Real hero + header/slider sections (configs + rebuilds) | hero slider, swiper, transparent header, sticky header, mega menu, autoplay, fraction counter, creative effect, fullscreen hero |
 | `footer` | Real footer sections (structure + rebuilds) | footer columns, newsletter footer, back to top, legal bar, footer contact, cert badges, minimal footer, product-taxonomy columns |
 
-### Real-World Reference Library (`reference` domain)
+### Local Libraries (this fork only)
 
-30 curated production websites (agency-grade corporate/industrial/B2B) with full-page desktop **and** mobile screenshots + extracted design tokens (real palette hex, font stack, animation libs, layout flow). Search it BEFORE designing a sector site to ground the work in proven examples:
+Four domains built from real production work, not present upstream. Search them **before** designing a sector site, hero, or footer.
 
-```bash
-python3 search.py "industrial manufacturer corporate hero" --domain reference
-```
-
-Each result carries a `Screenshot` path (e.g. `references/vatan-makina-desktop.jpg` + `-mobile.jpg`, relative to `data/`). **Read that image** to see the real layout/spacing/animation before building — the CSV gives tokens + a "What To Steal" note, the screenshot gives the visual.
-
-### Hero + Header / Slider Library (`hero-header` domain)
-
-22 curated production **hero + header** sections, each captured, analysed, and **rebuilt** as a faithful self-contained HTML/CSS clone with a working Swiper. Search it when designing a hero, header, nav bar, or slider:
-
-```bash
-python3 search.py "transparent header fullscreen swiper hero" --domain hero-header
-```
-
-Each result carries: `Header Pattern`, `Hero Pattern`, `Slider Spec` (lib/slides/autoplay/effect/speed/pagination/nav), palette, typography, a "What To Steal" note, a `Screenshot` path (`hero-header/<slug>-desktop.jpg` + `-mobile.jpg`, relative to `data/`), and a `Rebuild` path to the working clone. **Read the screenshot** before building. See `data/hero-header/SLIDER-FEATURES.md` for cross-cutting patterns + copy-paste Swiper recipes.
-
-### Footer Library (`footer` domain)
-
-The same 22 production sites' **footers** — captured, analysed, and **rebuilt** as faithful self-contained responsive HTML/CSS clones. Search it when designing a footer, footer nav, newsletter block, or legal/contact bar:
-
-```bash
-python3 search.py "newsletter footer columns back to top" --domain footer
-```
-
-Each row gives `Footer Type`, `Structure`, `Key Elements`, palette, typography, a "What To Steal" note, a `Screenshot` path (`footer/<slug>-desktop.jpg` + `-mobile.jpg`), and a `Rebuild` path. **Read the screenshot** before building; `data/footer/FOOTER-FEATURES.md` has the patterns + copy-paste layout recipes (4-region footer, floating newsletter pill, back-to-top, minimal legal bar).
-
-### Non-Google Font Library (`local-fonts` domain)
-
-100+ curated **non-Google** typefaces: macOS system fonts (Helvetica Neue, Futura, Avenir, Optima, Gill Sans, Didot, Baskerville, SF Mono…), commercial foundry classics (Gotham, Söhne, Graphik, Canela, Reckless, Minion Pro, Garamond Premier Pro…), and **free-for-commercial** Fontshare families (Satoshi, Switzer, General Sans, Cabinet Grotesk, Clash Display…). Search it when a project wants character beyond the Google Fonts catalog:
-
-```bash
-python3 search.py "luxury high-contrast serif editorial" --domain local-fonts
-```
-
-Each row carries: `Source Type` (macOS System / Foundry commercial / Fontshare free / web-safe), `License`, `Installed Locally` (Yes = already on this machine, in `~/Desktop/fav-fonts/`), `Google Alternative` (the free lookalike to fall back on), and a ready-to-paste **`Usage Marker`**.
-
-**RULE — always declare a non-Google font in the project.** When you use any font from this domain, make it obvious to the reader/team that it is NOT a Google font, so licensing and self-hosting are handled deliberately:
-
-1. Drop the row's `Usage Marker` as a comment right where the font is defined, e.g.
-   ```css
-   /* NON-GOOGLE — H&Co commercial; Montserrat is the free lookalike */
-   :root { --font-display: "Gotham", "Montserrat", sans-serif; }
-   ```
-2. In HTML/Next.js/Tailwind handoffs, add a short **"Fonts"** note listing each non-Google face, its `Source Type`, `License`, and where the files come from (system stack / self-host / Adobe Fonts). Never silently `@import` a Google URL for these — they are not on Google.
-3. Respect the license: **macOS System** and **web-safe** → reference via font stack, no self-host needed. **Fontshare free** → self-host the files freely. **Foundry commercial / Trial** → flag that a license is required before production, and offer the `Google Alternative` as the safe default if no license exists.
+- **`reference`** — 55 production sites, full-page desktop + mobile screenshots (110 images) and extracted tokens (palette hex, font stack, animation libs, layout flow). Each result carries a `Screenshot` path (`references/<slug>-desktop.jpg` + `-mobile.jpg`, relative to `data/`). **Read that image** before building; the CSV gives tokens and a "What To Steal" note, the screenshot gives the visual.
+- **`hero-header`** — 24 hero + header sections, each analysed and **rebuilt** as a faithful self-contained HTML/CSS clone with a working Swiper. Row fields: `Header Pattern`, `Hero Pattern`, `Slider Spec` (lib/slides/autoplay/effect/speed/pagination/nav), palette, typography, `Screenshot`, `Rebuild`. Cross-cutting patterns and copy-paste Swiper recipes: `data/hero-header/SLIDER-FEATURES.md`.
+- **`footer`** — the same 24 sites' footers, rebuilt as responsive clones. Row fields: `Footer Type`, `Structure`, `Key Elements`, palette, typography, `Screenshot`, `Rebuild`. Layout recipes: `data/footer/FOOTER-FEATURES.md`.
+- **`local-fonts`** — 102 non-Google typefaces (macOS system, commercial foundry, free-for-commercial Fontshare). Row fields: `Source Type`, `License`, `Installed Locally`, `Google Alternative`, `Usage Marker`. **Always declare a non-Google font**: paste the `Usage Marker` as a comment where the font is defined, list it in the handoff with source and license, and never `@import` a Google URL for it. macOS System / web-safe → font stack only. Fontshare free → self-host freely. Foundry commercial / Trial → flag that a license is required, and offer the `Google Alternative` when none exists.
 
 ### Available Stacks
 
-| Stack | Focus |
-|-------|-------|
-| `react-native` | Components, Navigation, Lists |
+`react`, `nextjs`, `vue`, `svelte`, `astro`, `swiftui`, `react-native`, `flutter`, `nuxtjs`, `nuxt-ui`, `html-tailwind`, `shadcn`, `jetpack-compose`, `threejs`, `angular`, `laravel`, `javafx`, `wpf`, `winui`, `avalonia`, `uno`, `uwp`
+
+**JavaFX enterprise examples:**
+
+```bash
+python3 {{SCRIPT_PATH}} "atlantafx primer enterprise theme" --stack javafx
+python3 {{SCRIPT_PATH}} "enterprise tableview density permission" --stack javafx
+```
 
 ---
 
@@ -234,7 +222,7 @@ Each row carries: `Source Type` (macOS System / Foundry commercial / Fontshare f
 ### Step 2: Generate Design System (REQUIRED)
 
 ```bash
-python3 skills/ui-ux-pro-max/scripts/search.py "AI search tool modern minimal" --design-system -p "AI Search"
+python3 {{SCRIPT_PATH}} "AI search tool modern minimal" --design-system -p "AI Search"
 ```
 
 **Output:** Complete design system with pattern, style, colors, typography, effects, and anti-patterns.
@@ -243,16 +231,16 @@ python3 skills/ui-ux-pro-max/scripts/search.py "AI search tool modern minimal" -
 
 ```bash
 # Get style options for a modern tool product
-python3 skills/ui-ux-pro-max/scripts/search.py "minimalism dark mode" --domain style
+python3 {{SCRIPT_PATH}} "minimalism dark mode" --domain style
 
 # Get UX best practices for search interaction and loading
-python3 skills/ui-ux-pro-max/scripts/search.py "search loading animation" --domain ux
+python3 {{SCRIPT_PATH}} "search loading animation" --domain ux
 ```
 
 ### Step 4: Stack Guidelines
 
 ```bash
-python3 skills/ui-ux-pro-max/scripts/search.py "list performance navigation" --stack react-native
+python3 {{SCRIPT_PATH}} "list performance navigation" --stack react-native
 ```
 
 **Then:** Synthesize design system + detailed searches and implement the design.
@@ -265,10 +253,10 @@ The `--design-system` flag supports two output formats:
 
 ```bash
 # ASCII box (default) - best for terminal display
-python3 skills/ui-ux-pro-max/scripts/search.py "fintech crypto" --design-system
+python3 {{SCRIPT_PATH}} "fintech crypto" --design-system
 
 # Markdown - best for documentation
-python3 skills/ui-ux-pro-max/scripts/search.py "fintech crypto" --design-system -f markdown
+python3 {{SCRIPT_PATH}} "fintech crypto" --design-system -f markdown
 ```
 
 ---
@@ -280,7 +268,7 @@ python3 skills/ui-ux-pro-max/scripts/search.py "fintech crypto" --design-system 
 - Use **multi-dimensional keywords** — combine product + industry + tone + density: `"entertainment social vibrant content-dense"` not just `"app"`
 - Try different keywords for the same need: `"playful neon"` → `"vibrant dark"` → `"content-first minimal"`
 - Use `--design-system` first for full recommendations, then `--domain` to deep-dive any dimension you're unsure about
-- Always add `--stack react-native` for implementation-specific guidance
+- Add `--stack <stack>` for implementation-specific guidance when the target stack is known
 
 ### Common Sticking Points
 
